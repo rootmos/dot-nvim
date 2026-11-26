@@ -69,4 +69,3 @@ local function itemize()
 end
 
 map_leader({"i", "n"}, "I", itemize, { buffer = true })
-vim.keymap.set({"i", "n"}, "<localleader>I", itemize, { buffer = true })
