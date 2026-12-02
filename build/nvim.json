@@ -108,6 +108,12 @@
         "url": "https://github.com/neovim/neovim/archive/refs/tags/v0.12.6.tar.gz"
     },
     {
+        "sha256": "9cf5b3019131c9394ac4dcf3599ff332872ad351c75e1eef3c6868dc521370e5",
+        "target": "nvim-v0.12.7.tar.gz",
+        "timestamp": "2026-12-02T04:34:39+01:00",
+        "url": "https://github.com/neovim/neovim/archive/refs/tags/v0.12.7.tar.gz"
+    },
+    {
         "sha256": "fe74369fc30a32ec7a086b1013acd0eacd674e7570eb1acc520a66180c9e9719",
         "target": "nvim-v0.9.5.tar.gz",
         "timestamp": "2024-07-23T21:59:16+02:00",
