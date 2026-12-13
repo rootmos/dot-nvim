@@ -27,6 +27,8 @@ vim.keymap.set("i", "<C-F8>", "<Esc>:wall<CR>:qall<CR>", { noremap = true })
 vim.keymap.set("n", "<S-F8>", ":wall<CR>:qall<CR>", { noremap = true })
 vim.keymap.set("i", "<S-F8>", "<Esc>:wall<CR>:qall<CR>", { noremap = true })
 
+vim.keymap.set("n", "E", "ea", { noremap = true })
+
 vim.g.mapleader = ","
 vim.g.maplocalleader = ";"
 

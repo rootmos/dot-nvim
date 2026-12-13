@@ -22,6 +22,7 @@ ALL_FILETYPES += c python haskell lua go sh bash
 ALL_FILETYPES += mail sms chat
 ALL_FILETYPES += tex
 ALL_FILETYPES += help
+ALL_FILETYPES += be-on-time
 
 .PHONY: filetypes
 filetypes: $(foreach ft,$(FILETYPES),test.filetype-$(ft))
