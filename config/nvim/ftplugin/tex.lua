@@ -63,9 +63,12 @@ local function resolve_snippet(name)
     end
 end
 
-local function itemize()
-    local s = resolve_snippet("\\itemize")
-    ls.snip_expand(s)
+local function snippet(s)
+    return function()
+        ls.snip_expand(resolve_snippet("\\itemize"))
+    end
 end
 
-map_leader({"i", "n"}, "I", itemize, { buffer = true })
+map_leader({"i", "n"}, "I", snippet("\\itemize"), { buffer = true })
+-- map_leader({"i", "n"}, "J", snippet("\\enumerate"), { buffer = true })
+-- map_leader({"i", "n"}, "S", snippet("\\seriate"), { buffer = true })

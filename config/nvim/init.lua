@@ -20,6 +20,11 @@ do
     end
 end
 
+DOT_NVIM_DEV_MODE = os.getenv("DOT_NVIM_DEV_MODE")
+if DOT_NVIM_DEV_MODE == "" or DOT_NVIM_DEV_MODE == "0" then
+    DOT_NVIM_DEV_MODE = false
+end
+
 DOT_NVIM_TESTS = os.getenv("DOT_NVIM_TESTS")
 if not DOT_NVIM_TESTS then
     return require("main")
@@ -32,8 +37,8 @@ local function ts()
     f:write(string.format("%d.%09d\n", rt["sec"], rt["nsec"]))
     f:flush()
 end
-
 ts()
+
 local sc, msg = pcall(require, "main")
 
 vim.schedule(function()
