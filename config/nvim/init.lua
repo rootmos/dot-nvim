@@ -26,8 +26,14 @@ if DOT_NVIM_DEV_MODE == "" or DOT_NVIM_DEV_MODE == "0" then
 end
 
 DOT_NVIM_TESTS = os.getenv("DOT_NVIM_TESTS")
+
+local function main()
+    IN_MAIN = true
+    require("main")
+    IN_MAIN = false
+end
 if not DOT_NVIM_TESTS then
-    return require("main")
+    return main()
 end
 
 local f = io.open(os.getenv("DOT_NVIM_TESTS_RESULT_PATH"), "w")
@@ -39,7 +45,10 @@ local function ts()
 end
 ts()
 
-local sc, msg = pcall(require, "main")
+local sc, msg = pcall(function()
+    main()
+    require("tests")
+end)
 
 vim.schedule(function()
     ts()

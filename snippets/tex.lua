@@ -1,5 +1,13 @@
 local indent = "    "
 
+local function mk_list(typ)
+    return s("\\" .. typ, {
+        t{"\\begin{" .. typ .. "}", ""},
+        t{indent .. "\\item "}, i(1), t{"", ""},
+        t{"\\end{" .. typ .. "}"},
+    })
+end
+
 return {
     s("\\documentclass", {
         t{"\\documentclass{rootmos}", ""},
@@ -13,7 +21,10 @@ return {
         t{indent}, i(2), t{"", ""},
         t{"\\end{"}, rep(1), t{"}"},
     }),
-    s("\\itemize", {
+    mk_list("itemize"),
+    mk_list("enumerate"),
+    mk_list("seriate"),
+    s("\\listate", {
         t{"\\begin{"}, c(1, {
             t{"itemize"},
             t{"enumerate"},

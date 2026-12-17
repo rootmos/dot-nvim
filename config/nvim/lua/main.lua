@@ -1,3 +1,5 @@
+local utils = require("utils")
+
 vim.opt.modeline = true
 vim.opt.ruler = true
 vim.opt.number = true
@@ -14,40 +16,52 @@ vim.opt.signcolumn = "number"
 vim.opt.list = true
 vim.opt.listchars = { tab = "» ", trail = "~" }
 
-vim.keymap.set("i", "hh", "<Esc>", { noremap = true })
-vim.keymap.set("i", "uu", "<Esc>:w<CR>", { noremap = true })
-vim.keymap.set("i", "ii", "<Esc>:wall<CR>", { noremap = true })
-vim.keymap.set("n", "q", "<NOP>", { noremap = true })
-vim.keymap.set("n", "Q", "<NOP>", { noremap = true })
-
-vim.keymap.set("n", "<F8>", ":wall<CR>", { noremap = true })
-vim.keymap.set("i", "<F8>", "<Esc>:wall<CR>", { noremap = true })
-vim.keymap.set("n", "<C-F8>", ":wall<CR>:qall<CR>", { noremap = true })
-vim.keymap.set("i", "<C-F8>", "<Esc>:wall<CR>:qall<CR>", { noremap = true })
-vim.keymap.set("n", "<S-F8>", ":wall<CR>:qall<CR>", { noremap = true })
-vim.keymap.set("i", "<S-F8>", "<Esc>:wall<CR>:qall<CR>", { noremap = true })
-
-vim.keymap.set("n", "E", "ea", { noremap = true })
-
 vim.g.mapleader = ","
 vim.g.maplocalleader = ";"
 
+function keymap(mode, key, f, opts)
+    local O = {}
+    if not IN_MAIN then
+        O.buf = 0
+    end
+    local o = utils.merge(O, opts)
+
+    vim.keymap.set(mode, key, f, o)
+end
+
 function map_leader(mode, key, f, opts)
-    vim.keymap.set(mode, "<leader>" .. key, f, opts)
+    keymap(mode, "<leader>" .. key, f, opts)
     if key:match("^%u") then
-        vim.keymap.set(mode, "<localleader>" .. key, f, opts)
+        keymap(mode, "<localleader>" .. key, f, opts)
     end
 end
+
+keymap("i", "hh", "<Esc>", { noremap = true })
+keymap("i", "uu", "<Esc>:w<CR>", { noremap = true })
+keymap("i", "ii", "<Esc>:wall<CR>", { noremap = true })
+keymap("n", "q", "<NOP>", { noremap = true })
+keymap("n", "Q", "<NOP>", { noremap = true })
+
+keymap("n", "<F8>", ":wall<CR>", { noremap = true })
+keymap("i", "<F8>", "<Esc>:wall<CR>", { noremap = true })
+keymap("n", "<C-F8>", ":wall<CR>:qall<CR>", { noremap = true })
+keymap("i", "<C-F8>", "<Esc>:wall<CR>:qall<CR>", { noremap = true })
+keymap("n", "<S-F8>", ":wall<CR>:qall<CR>", { noremap = true })
+keymap("i", "<S-F8>", "<Esc>:wall<CR>:qall<CR>", { noremap = true })
 
 map_leader("n", "z", function() vim.cmd(':%s/\\s\\+$//ce') end)
 
 function resetTabs(t)
     local t = t or 4
+    if not IN_MAIN then
+        vim.print("resetting tabs: " .. t)
+    end
     vim.opt.tabstop = t
     vim.opt.softtabstop = t
     vim.opt.shiftwidth = t
 end
-resetTabs(4)
+resetTabs()
+map_leader("n", "<Tab>", resetTabs)
 
 me = require("me")
 
@@ -68,14 +82,12 @@ end
 
 do
     local R = require("randomizer")
-    vim.keymap.set({"n", "v"}, "zz", R.line)
+    keymap({"n", "v"}, "zz", R.line)
 end
 
 -- https://stackoverflow.com/a/19620009
-vim.keymap.set("n", "Q", ":b#|bd#<CR>")
+keymap("n", "Q", ":b#|bd#<CR>")
 
 function fileFinder()
     require("telescope.builtin").git_files()
 end
-
-require("tests")

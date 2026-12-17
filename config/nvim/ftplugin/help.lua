@@ -1,4 +1,4 @@
-vim.keymap.set("n", "<CR>", "<C-]>", { buffer = true })
+keymap("n", "<CR>", "<C-]>")
 
 -- HACK
 vim.schedule(function()

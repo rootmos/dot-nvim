@@ -1,10 +1,10 @@
 -- TODO use iabbrev instead? vim.api.nvim_cmd({ cmd = "iabbrev", args = {"...", "\\textelp{}"}}, {})
-vim.keymap.set("i", '""', "\\q{", { buffer = true })
-vim.keymap.set("i", "''", "\\qo{", { buffer = true })
-vim.keymap.set("i", "``", "\\qi{", { buffer = true })
-vim.keymap.set("i", "**", "\\emph{", { buffer = true })
-vim.keymap.set("i", "__", "\\textbf{", { buffer = true })
-vim.keymap.set("i", ",,,", "\\textelp{}", { buffer = true })
+keymap("i", '""', "\\q{")
+keymap("i", "''", "\\qo{")
+keymap("i", "``", "\\qi{")
+keymap("i", "**", "\\emph{")
+keymap("i", "__", "\\textbf{")
+keymap("i", ",,,", "\\textelp{}")
 
 local function za(t)
     return function()
@@ -19,8 +19,8 @@ local function za(t)
         end
     end
 end
-vim.keymap.set("n", "za", za("draft"), { buffer = true })
-vim.keymap.set("n", "zA", za("final"), { buffer = true })
+keymap("n", "za", za("draft"))
+keymap("n", "zA", za("final"))
 
 vim.opt_local.iskeyword:append("+")
 
@@ -50,25 +50,9 @@ local function item()
 
     vim.fn.setpos(".", {buf, row, col, off})
 end
+map_leader({"i", "n"}, "i", item)
 
-map_leader({"i", "n"}, "i", item, { buffer = true })
-
-local ls = require("luasnip")
-
-local function resolve_snippet(name)
-    for _, s in ipairs(ls.get_snippets("tex")) do
-        if s.name == name then
-            return s
-        end
-    end
-end
-
-local function snippet(s)
-    return function()
-        ls.snip_expand(resolve_snippet("\\itemize"))
-    end
-end
-
-map_leader({"i", "n"}, "I", snippet("\\itemize"), { buffer = true })
--- map_leader({"i", "n"}, "J", snippet("\\enumerate"), { buffer = true })
--- map_leader({"i", "n"}, "S", snippet("\\seriate"), { buffer = true })
+map_leader({"i", "n"}, "I", snippet("\\itemize"))
+map_leader({"i", "n"}, "J", snippet("\\enumerate"))
+map_leader({"i", "n"}, "S", snippet("\\seriate"))
+map_leader({"i", "n"}, "L", snippet("\\listate"))
