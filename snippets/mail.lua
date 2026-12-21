@@ -1,7 +1,7 @@
 local snippets = {}
 
-local function add(name, def)
-    table.insert(snippets, s(name, def))
+local function add(trig, def)
+    table.insert(snippets, s(trig, def))
 end
 
 

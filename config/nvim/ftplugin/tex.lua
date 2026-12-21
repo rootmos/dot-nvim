@@ -56,3 +56,5 @@ map_leader({"i", "n"}, "I", snippet("\\itemize"))
 map_leader({"i", "n"}, "J", snippet("\\enumerate"))
 map_leader({"i", "n"}, "S", snippet("\\seriate"))
 map_leader({"i", "n"}, "L", snippet("\\listate"))
+
+keymap("v", "\\", require("luasnip").cut_keys)

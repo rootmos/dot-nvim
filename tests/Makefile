@@ -23,6 +23,7 @@ ALL_FILETYPES += mail sms chat
 ALL_FILETYPES += tex
 ALL_FILETYPES += help
 ALL_FILETYPES += be-on-time
+ALL_FILETYPES += twitch
 
 .PHONY: filetypes
 filetypes: $(foreach ft,$(FILETYPES),test.filetype-$(ft))

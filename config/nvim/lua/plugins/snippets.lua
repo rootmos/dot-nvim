@@ -11,6 +11,8 @@ local function config()
         end
     end, {silent = true})
 
+    keymap("v", "<Tab>", ls.cut_keys)
+
     require("luasnip.loaders.from_lua").lazy_load({
         paths = os.getenv("DOT_NVIM_SNIPPETS"),
     })
