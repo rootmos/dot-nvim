@@ -6,37 +6,27 @@ local function mkConfig()
         return cmp.mapping.preset.insert({
             ['<CR>'] = cmp.mapping(function(fallback)
                 if cmp.visible() then
-                    if ls.expandable() then
-                        ls.expand()
-                    elseif cmp.get_active_entry() then
-                        cmp.confirm({ behavior = cmp.ConfirmBehavior.Replace, select = false })
-                    else
-                        fallback()
-                    end
+                    cmp.confirm()
                 else
                     fallback()
                 end
             end),
 
             ["<Tab>"] = cmp.mapping(function(fallback)
-                if cmp.visible() then
-                    if #cmp.get_entries() == 1 then
-                        cmp.confirm({ select = true })
-                    else
-                        cmp.select_next_item()
-                    end
-                elseif ls.locally_jumpable(1) then
+                if ls.locally_jumpable(1) then
                     ls.jump(1)
+                elseif cmp.visible() then
+                    cmp.select_next_item()
                 else
                     fallback()
                 end
             end, { "i", "s" }),
 
             ["<S-Tab>"] = cmp.mapping(function(fallback)
-                if cmp.visible() then
-                    cmp.select_prev_item()
-                elseif ls.locally_jumpable(-1) then
+                if ls.locally_jumpable(-1) then
                     ls.jump(-1)
+                elseif cmp.visible() then
+                    cmp.select_prev_item()
                 else
                     fallback()
                 end
