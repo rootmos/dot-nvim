@@ -66,24 +66,58 @@ do
         })
     end
 
+    local keys = {}
+
+    local function remember(node)
+        local text = node:get_text()
+        if #text ~= 1 then
+            return
+        end
+        local k0 = text[1]
+        local ks = { k0 }
+        for _, k1 in ipairs(keys) do
+            if k0 ~= k1 then
+                table.insert(ks, k1)
+            end
+        end
+        keys = ks
+    end
+
     local function key(I)
-        return i(I, "key")
+        return d(I, function()
+            local new = i(1, "key", {
+                node_callbacks = { [events.leave] = remember },
+            })
+            if #keys == 0 then
+                return sn(nil, new)
+            else
+                local cs = {}
+                for _, k in ipairs(keys) do
+                    table.insert(cs, t(k))
+                end
+                table.insert(cs, 2, new)
+                return sn(nil, c(1, cs, {
+                    node_callbacks = { [events.leave] = remember },
+                }))
+            end
+        end
+        )
     end
 
     for _, typ in ipairs({ "pc", "ac", "yc", "tc", "tcs" }) do
-        add("\\" .. typ, fmta("\\<><>{<>}", { typ, note(1), key(2) }))
+        add("\\" .. typ, fmta("\\<><>{<>}<>", { typ, note(2), key(1), i(0) }))
     end
 
     for _, typ in ipairs({ "pcin", "tcin", "tcsin" }) do
-        add("\\" .. typ, fmta("\\<><>{<>}<>{<>}", { typ, note(1), key(2), note(3), key(4) }))
+        add("\\" .. typ, fmta("\\<><>{<>}<>{<>}", { typ, note(2), key(1), note(4), key(3) }))
     end
 
     for _, typ in ipairs({ "bq", "tq" }) do
-        add("\\" .. typ, fmta("\\<><>{<>}{<>}", { typ, note(1), key(2), i(0) }))
+        add("\\" .. typ, fmta("\\<><>{<>}{<>}", { typ, note(2), key(1), i(0) }))
     end
 
     for _, typ in ipairs({ "bqin", "tqin" }) do
-        add("\\" .. typ, fmta("\\<><>{<>}<>{<>}{<>}", { typ, note(1), key(2), note(3), key(4), i(0) }))
+        add("\\" .. typ, fmta("\\<><>{<>}<>{<>}{<>}", { typ, note(2), key(1), note(4), key(3), i(0) }))
     end
 end
 
