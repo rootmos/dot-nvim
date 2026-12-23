@@ -5,7 +5,7 @@ local function mkConfig()
     local function mkMapping()
         return cmp.mapping.preset.insert({
             ['<CR>'] = cmp.mapping(function(fallback)
-                if cmp.visible() then
+                if cmp.visible() and cmp.get_active_entry() then
                     cmp.confirm()
                 else
                     fallback()
