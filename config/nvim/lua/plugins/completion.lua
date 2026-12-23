@@ -13,20 +13,20 @@ local function mkConfig()
             end),
 
             ["<Tab>"] = cmp.mapping(function(fallback)
-                if ls.locally_jumpable(1) then
-                    ls.jump(1)
-                elseif cmp.visible() then
+                if cmp.visible() then
                     cmp.select_next_item()
+                elseif ls.locally_jumpable(1) then
+                    ls.jump(1)
                 else
                     fallback()
                 end
             end, { "i", "s" }),
 
             ["<S-Tab>"] = cmp.mapping(function(fallback)
-                if ls.locally_jumpable(-1) then
-                    ls.jump(-1)
-                elseif cmp.visible() then
+                if cmp.visible() then
                     cmp.select_prev_item()
+                elseif ls.locally_jumpable(-1) then
+                    ls.jump(-1)
                 else
                     fallback()
                 end

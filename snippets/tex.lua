@@ -91,11 +91,10 @@ do
             if #keys == 0 then
                 return sn(nil, new)
             else
-                local cs = {}
+                local cs = { new }
                 for _, k in ipairs(keys) do
                     table.insert(cs, t(k))
                 end
-                table.insert(cs, 2, new)
                 return sn(nil, c(1, cs, {
                     node_callbacks = { [events.leave] = remember },
                 }))
@@ -119,6 +118,16 @@ do
     for _, typ in ipairs({ "bqin", "tqin" }) do
         add("\\" .. typ, fmta("\\<><>{<>}<>{<>}{<>}", { typ, note(2), key(1), note(4), key(3), i(0) }))
     end
+
+    local function maybe(I, text)
+        return c(I, {
+            t"",
+            t(text),
+        })
+    end
+
+    add("\\skeleton", fmta("\\skeleton<>{<>}[<>][<>]", { maybe(4, "[book]"), key(1), i(2), i(3) }))
 end
+
 
 return snippets
