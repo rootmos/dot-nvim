@@ -126,7 +126,7 @@ do
         })
     end
 
-    add("\\skeleton", fmta("\\skeleton<>{<>}[<>][<>]", { maybe(4, "[book]"), key(1), i(2), i(3) }))
+    add("\\skeleton", fmta("\\skeleton<>{<>}{<>}[<>][<>]", { maybe(5, "[book]"), key(1), i(2), i(3), i(4) }))
 end
 
 
